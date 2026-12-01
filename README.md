@@ -1,5 +1,7 @@
 # Scholar 公開空白版
 
-免登入，個人輸入資料僅保留在目前頁面的記憶體，重新整理後清空。此版本不連接原站的 Firebase 或帳號資料。
+免登入；輸入資料僅保留於本次頁面，重新整理後清空，不連接 Firebase 或原站帳號。外觀、表單、計算工具及閱讀內容沿用 Scholar。
 
-Source: https://github.com/binusa101106159-oss/scholar-wordle
+原始碼來源：binusa101106159-oss/scholar-wordle，固定版本 2f57eb85348df145afbe381e44ab7559cfd40d77，僅複製目前靜態檔，不匯入原專案歷史。
+
+內建班表已清空。訪客之間不會共用輸入資料。

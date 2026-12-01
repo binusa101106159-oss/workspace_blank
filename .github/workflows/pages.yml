@@ -1,0 +1,59 @@
+name: Public workspace Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: public-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Import clean source snapshot once
+        if: hashFiles('index.html') == ''
+        run: |
+          git clone --no-checkout --filter=blob:none https://github.com/binusa101106159-oss/scholar-wordle.git "$RUNNER_TEMP/scholar-source"
+          git -C "$RUNNER_TEMP/scholar-source" checkout 2f57eb85348df145afbe381e44ab7559cfd40d77
+          python tools/prepare-public.py "$RUNNER_TEMP/scholar-source"
+      - name: Check JavaScript syntax
+        run: |
+          find . -name '*.js' -not -path './.git/*' -not -path './sync/client.js' -print0 | xargs -0 -n1 node --check
+          node --input-type=module --check < sync/client.js
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - name: Verify public session and feature navigation
+        run: python tools/check-public.py
+      - name: Save clean independent snapshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .
+          if ! git diff --cached --quiet; then
+            git commit -m "Import blank Scholar workspace without login or cloud data"
+            git push origin HEAD:main
+          fi
+      - name: Prepare Pages
+        run: python tools/build-public.py
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .local/pages-site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy public workspace
+        id: deployment
+        uses: actions/deploy-pages@v4
