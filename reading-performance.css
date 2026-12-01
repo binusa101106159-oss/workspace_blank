@@ -1,0 +1,45 @@
+/* Static glass retains its tint, bevel and reflections without re-blurring scrolled content. */
+html body :is(.sg-glass,.sg-nav-shell,.lx-panel,.gx-panel,.hx-panel,#lx-menu,#gx-menu,#hx-menu,#ax-menu,#lx-sidebar,#gx-sidebar,#hx-sidebar,#ax-side,.reader-top) {
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+/* Full-viewport blur is especially expensive while opening or scrolling large native tables. */
+html body :is(.pg-dialog,.ax-dialog,.lx-dialog,.gx-dialog,.hx-dialog,.sg-dialog)::backdrop,
+html.dark body .pg-overlay::before {
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  background:rgba(8,14,24,.24);
+}
+/* Without blur, an almost opaque inner sheet keeps underlying article text from showing through. */
+html.dark body .pg-dialog.pg-dialog,html.dark body .ax-dialog,
+html.dark body .pg-overlay > .lg-surface {
+  background:linear-gradient(145deg,#cde5ff12,transparent 48%),rgba(19,27,39,.97)!important;
+}
+/* Avoid reserving dozens of compositor layers for idle Wordle keys and tiles. */
+html.dark #board-grid > div > div,html.dark #keyboard-container button {will-change:auto;}
+@media(pointer:coarse) {
+  .lx-scroll,.gx-scroll,.hx-scroll,.ax-scroll {scroll-behavior:auto;}
+}
+
+/* Retain native text/anchors for find, copy and marks; defer off-screen layout. */
+@supports(content-visibility:auto){
+  #lx-doc > .lx-art{content-visibility:auto;contain-intrinsic-size:auto 240px}
+  :is(.gx-body,.hx-body) > :is(.gx-p,.hx-p){content-visibility:auto;contain-intrinsic-size:auto 80px}
+  :is(.gx-body,.hx-body) > :is(.gx-tblock,.hx-tblock){content-visibility:auto;contain-intrinsic-size:auto 500px}
+}
+@media print{
+  #lx-doc > .lx-art,:is(.gx-body,.hx-body) > :is(.gx-p,.hx-p,.gx-tblock,.hx-tblock){content-visibility:visible}
+}
+
+/* Old saved positions contain pixels only; preserve their original layout until
+   the next position save records a content anchor. */
+#lx-doc.reader-exact-position > .lx-art,.reader-exact-position > :is(.gx-body,.hx-body) > :is(.gx-p,.hx-p,.gx-tblock,.hx-tblock){content-visibility:visible}
+
+/* Defer whole source table blocks, never individual rows or merged cells.
+   Search-highlighted popups keep exact eager geometry for their target. */
+@supports(content-visibility:auto){
+  #lx-annex-body:not(:has(mark)) > .lx-twrap,
+  #gx-att-body:not(:has(mark)) > .gx-tblock,
+  #hx-att-body:not(:has(mark)) > .hx-tblock{content-visibility:auto;contain-intrinsic-size:auto 600px;overflow-clip-margin:4px}
+}
+@media print{
+  #lx-annex-body>.lx-twrap,#gx-att-body>.gx-tblock,#hx-att-body>.hx-tblock{content-visibility:visible}
+}

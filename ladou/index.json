@@ -1,0 +1,397 @@
+{
+  "version": 1,
+  "chapters": [
+    {
+      "id": "c01",
+      "label": "Chapter 1",
+      "title": "The Practice of Occupational Medicine",
+      "pages": 6,
+      "file": "ladou/c01-036a44f37dea3879.json"
+    },
+    {
+      "id": "c02",
+      "label": "Chapter 2",
+      "title": "The Occupational & Environmental Medical History",
+      "pages": 8,
+      "file": "ladou/c02-9c29a0a38525782e.json"
+    },
+    {
+      "id": "c03",
+      "label": "Chapter 3",
+      "title": "Workers’ Compensation",
+      "pages": 10,
+      "file": "ladou/c03-34cb777fe1d2ec09.json"
+    },
+    {
+      "id": "c04",
+      "label": "Chapter 4",
+      "title": "Ethics in Occupational Medicine",
+      "pages": 6,
+      "file": "ladou/c04-a0fb6b0ca9eaa90e.json"
+    },
+    {
+      "id": "c05",
+      "label": "Chapter 5",
+      "title": "Disability Management & Prevention",
+      "pages": 11,
+      "file": "ladou/c05-862ff051230f9d15.json"
+    },
+    {
+      "id": "c06",
+      "label": "Chapter 6",
+      "title": "Ergonomics & the Prevention of Occupational Injuries",
+      "pages": 41,
+      "file": "ladou/c06-33fb987ebc95ac8d.json"
+    },
+    {
+      "id": "c07",
+      "label": "Chapter 7",
+      "title": "Musculoskeletal Injuries",
+      "pages": 3,
+      "file": "ladou/c07-23cc89f1774dd1e1.json"
+    },
+    {
+      "id": "c08",
+      "label": "Chapter 8",
+      "title": "Shoulder, Elbow, & Hand Injuries",
+      "pages": 35,
+      "file": "ladou/c08-dfba1bcb0dd03faf.json"
+    },
+    {
+      "id": "c09",
+      "label": "Chapter 9",
+      "title": "Back & Lower Extremity Injuries",
+      "pages": 37,
+      "file": "ladou/c09-486a2abe1bd5ac0c.json"
+    },
+    {
+      "id": "c10",
+      "label": "Chapter 10",
+      "title": "The Management of Chronic Pain",
+      "pages": 17,
+      "file": "ladou/c10-51d34ed1f1491069.json"
+    },
+    {
+      "id": "c11",
+      "label": "Chapter 11",
+      "title": "Eye Injuries",
+      "pages": 18,
+      "file": "ladou/c11-66681f1e9f1482d4.json"
+    },
+    {
+      "id": "c12",
+      "label": "Chapter 12",
+      "title": "Hearing Loss",
+      "pages": 20,
+      "file": "ladou/c12-668fd54ceeb19233.json"
+    },
+    {
+      "id": "c13",
+      "label": "Chapter 13",
+      "title": "Injuries Caused by Physical Hazards",
+      "pages": 39,
+      "file": "ladou/c13-a09129c97c5e0b42.json"
+    },
+    {
+      "id": "c14",
+      "label": "Chapter 14",
+      "title": "Medical Toxicology",
+      "pages": 15,
+      "file": "ladou/c14-7114fc42be60f620.json"
+    },
+    {
+      "id": "c15",
+      "label": "Chapter 15",
+      "title": "Clinical Immunology",
+      "pages": 46,
+      "file": "ladou/c15-83cf16c7cffe3293.json"
+    },
+    {
+      "id": "c16",
+      "label": "Chapter 16",
+      "title": "Occupational Infections",
+      "pages": 19,
+      "file": "ladou/c16-76a3f7123d78b6dd.json"
+    },
+    {
+      "id": "c17",
+      "label": "Chapter 17",
+      "title": "Occupational Skin Disorders",
+      "pages": 28,
+      "file": "ladou/c17-4aeb7aa8caa8e6bf.json"
+    },
+    {
+      "id": "c18",
+      "label": "Chapter 18",
+      "title": "Upper Respiratory Tract Disorders",
+      "pages": 22,
+      "file": "ladou/c18-2cbe9e757008fe67.json"
+    },
+    {
+      "id": "c19",
+      "label": "Chapter 19",
+      "title": "Occupational Lung Diseases",
+      "pages": 31,
+      "file": "ladou/c19-bbe605efb3c05503.json"
+    },
+    {
+      "id": "c20",
+      "label": "Chapter 20",
+      "title": "Cardiovascular Toxicology",
+      "pages": 14,
+      "file": "ladou/c20-2f536a085e593c0a.json"
+    },
+    {
+      "id": "c21",
+      "label": "Chapter 21",
+      "title": "Liver Toxicology",
+      "pages": 29,
+      "file": "ladou/c21-d841885293c7f377.json"
+    },
+    {
+      "id": "c22",
+      "label": "Chapter 22",
+      "title": "Renal Toxicology",
+      "pages": 12,
+      "file": "ladou/c22-12ed7d0e9428e5d5.json"
+    },
+    {
+      "id": "c23",
+      "label": "Chapter 23",
+      "title": "Neurotoxicology",
+      "pages": 17,
+      "file": "ladou/c23-335ad82a1dde1968.json"
+    },
+    {
+      "id": "c24",
+      "label": "Chapter 24",
+      "title": "Occupational Hematology",
+      "pages": 20,
+      "file": "ladou/c24-a5aca267e0f678e2.json"
+    },
+    {
+      "id": "c25",
+      "label": "Chapter 25",
+      "title": "Occupational Cancer",
+      "pages": 41,
+      "file": "ladou/c25-7767bcf1d2cfa07f.json"
+    },
+    {
+      "id": "c26",
+      "label": "Chapter 26",
+      "title": "Genetic Toxicology",
+      "pages": 15,
+      "file": "ladou/c26-548c01069952fc33.json"
+    },
+    {
+      "id": "c27",
+      "label": "Chapter 27",
+      "title": "Female Reproductive Toxicology",
+      "pages": 16,
+      "file": "ladou/c27-0cd3ce62c65089a5.json"
+    },
+    {
+      "id": "c28",
+      "label": "Chapter 28",
+      "title": "Male Reproductive Toxicology",
+      "pages": 18,
+      "file": "ladou/c28-e4e626b5f672eacd.json"
+    },
+    {
+      "id": "c29",
+      "label": "Chapter 29",
+      "title": "Metals",
+      "pages": 31,
+      "file": "ladou/c29-700fc0ea98cef37f.json"
+    },
+    {
+      "id": "c30",
+      "label": "Chapter 30",
+      "title": "Chemicals",
+      "pages": 56,
+      "file": "ladou/c30-70fd6ffb28dcb49a.json"
+    },
+    {
+      "id": "c31",
+      "label": "Chapter 31",
+      "title": "Solvents",
+      "pages": 47,
+      "file": "ladou/c31-2d3c7f64901515e9.json"
+    },
+    {
+      "id": "c32",
+      "label": "Chapter 32",
+      "title": "Gases & Other Airborne Toxicants",
+      "pages": 25,
+      "file": "ladou/c32-459f76441fd4546b.json"
+    },
+    {
+      "id": "c33",
+      "label": "Chapter 33",
+      "title": "Pesticides",
+      "pages": 76,
+      "file": "ladou/c33-1c5f1ec807e4e991.json"
+    },
+    {
+      "id": "c34",
+      "label": "Chapter 34",
+      "title": "The Changing Nature of Work",
+      "pages": 8,
+      "file": "ladou/c34-5bc74778d5b8b0fe.json"
+    },
+    {
+      "id": "c35",
+      "label": "Chapter 35",
+      "title": "Total Worker Health",
+      "pages": 8,
+      "file": "ladou/c35-712f12ba70a5f94e.json"
+    },
+    {
+      "id": "c36",
+      "label": "Chapter 36",
+      "title": "Occupational Mental Health & Substance Use Disorders",
+      "pages": 15,
+      "file": "ladou/c36-1cfd989322e812ec.json"
+    },
+    {
+      "id": "c37",
+      "label": "Chapter 37",
+      "title": "Fatigue, Shiftwork, & Sleep Disorders",
+      "pages": 8,
+      "file": "ladou/c37-1e5e02de28c7a8b2.json"
+    },
+    {
+      "id": "c38",
+      "label": "Chapter 38",
+      "title": "Workplace Violence Prevention",
+      "pages": 8,
+      "file": "ladou/c38-473c42481cd493bf.json"
+    },
+    {
+      "id": "c39",
+      "label": "Chapter 39",
+      "title": "Occupational Safety",
+      "pages": 12,
+      "file": "ladou/c39-3d79e2a1b80135f9.json"
+    },
+    {
+      "id": "c40",
+      "label": "Chapter 40",
+      "title": "Industrial (Occupational) Hygiene",
+      "pages": 17,
+      "file": "ladou/c40-7630d55c5eed7baa.json"
+    },
+    {
+      "id": "c41",
+      "label": "Chapter 41",
+      "title": "Disease Surveillance",
+      "pages": 14,
+      "file": "ladou/c41-660ae56004f8f7a7.json"
+    },
+    {
+      "id": "c42",
+      "label": "Chapter 42",
+      "title": "Surveillance & Screening in Occupational Health",
+      "pages": 10,
+      "file": "ladou/c42-3c8b7ea748bc03f2.json"
+    },
+    {
+      "id": "c43",
+      "label": "Chapter 43",
+      "title": "Biologic Monitoring",
+      "pages": 23,
+      "file": "ladou/c43-37ec64a3c0b06d62.json"
+    },
+    {
+      "id": "c44",
+      "label": "Chapter 44",
+      "title": "CBRNE Preparedness",
+      "pages": 26,
+      "file": "ladou/c44-4c12aa47e9f31529.json"
+    },
+    {
+      "id": "c45",
+      "label": "Chapter 45",
+      "title": "Responder Safety and Health",
+      "pages": 18,
+      "file": "ladou/c45-15bad2183fdb487b.json"
+    },
+    {
+      "id": "c46",
+      "label": "Chapter 46",
+      "title": "Principles of Environmental Health",
+      "pages": 11,
+      "file": "ladou/c46-1f8ce07db244476a.json"
+    },
+    {
+      "id": "c47",
+      "label": "Chapter 47",
+      "title": "International Occupational & Environmental Health",
+      "pages": 13,
+      "file": "ladou/c47-83e78c68c9f5cdef.json"
+    },
+    {
+      "id": "c48",
+      "label": "Chapter 48",
+      "title": "Pediatric Environmental Health",
+      "pages": 8,
+      "file": "ladou/c48-327c9db2fa6614a8.json"
+    },
+    {
+      "id": "c49",
+      "label": "Chapter 49",
+      "title": "Climate Change and Worker Health: Implications for Clinical Practice",
+      "pages": 20,
+      "file": "ladou/c49-3f662bada04f01bf.json"
+    },
+    {
+      "id": "c50",
+      "label": "Chapter 50",
+      "title": "Air Pollution",
+      "pages": 10,
+      "file": "ladou/c50-fee91c892de946df.json"
+    },
+    {
+      "id": "c51",
+      "label": "Chapter 51",
+      "title": "Water Pollution",
+      "pages": 16,
+      "file": "ladou/c51-f7b8382d458ec71c.json"
+    },
+    {
+      "id": "c52",
+      "label": "Chapter 52",
+      "title": "Industrial Emissions, Accidental Releases, & Hazardous Waste",
+      "pages": 25,
+      "file": "ladou/c52-b58bc4d35f263f64.json"
+    },
+    {
+      "id": "c53",
+      "label": "Chapter 53",
+      "title": "Building-Related Illness",
+      "pages": 14,
+      "file": "ladou/c53-25face1aa53ffb15.json"
+    },
+    {
+      "id": "c54",
+      "label": "Chapter 54",
+      "title": "Multiple Chemical Sensitivity",
+      "pages": 9,
+      "file": "ladou/c54-0d65e7aacaa21fd9.json"
+    },
+    {
+      "id": "c55",
+      "label": "Chapter 55",
+      "title": "Health Risk Assessment",
+      "pages": 18,
+      "file": "ladou/c55-a07505ccc9126b42.json"
+    },
+    {
+      "id": "appendix-a",
+      "label": "Appendix A",
+      "title": "Biostatistics & Epidemiology",
+      "pages": 30,
+      "file": "ladou/appendix-a-59de9d1e3905012f.json"
+    }
+  ]
+}
