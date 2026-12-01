@@ -1,7 +1,7 @@
 /* Start the public application directly. No Firebase, sign-in or cloud reads. */
 if (document.readyState === 'loading') await new Promise(resolve => document.addEventListener('DOMContentLoaded', resolve, {once: true}));
 const nodes = [...document.querySelectorAll('script[data-cloud-src], script[data-cloud-inline]')];
-window.ScholarAppLoader.install(nodes);
+window.ScholarAppLoader?.install(nodes);
 for (const node of nodes.filter(node => !node.dataset.lazy && !node.hasAttribute('data-cloud-seed'))) {
   const script = document.createElement('script');
   if (node.dataset.cloudSrc) {

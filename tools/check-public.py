@@ -34,6 +34,12 @@ with sync_playwright() as p:
         assert not any('firebase' in url or 'firestore' in url or 'identitytoolkit' in url for url in requests)
         assert not errors,errors
         print('PASS',viewport)
+        for path in ['epi-pbl/index.html','epi-pbl/review.html']:
+            page.goto('http://127.0.0.1:8765/'+path)
+            page.wait_for_selector('#public-session-notice')
+            assert page.evaluate("Array.from(document.querySelectorAll('[data-k]')).filter(el=>el.matches('input,textarea')).every(el=>!el.value)")
+            assert page.locator('[data-cloud-seed]').count()==0
+        assert not errors,errors
         context.close()
     browser.close()
 server.shutdown()

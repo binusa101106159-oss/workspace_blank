@@ -21,6 +21,8 @@ for p in list(root.rglob('*.js'))+list(root.rglob('*.html')):
     text=re.sub(r'\b(?:window\.)?localStorage\b','window.ScholarStorage',text)
     text=text.replace('window.ScholarSync.status().user','window.ScholarSync.status().localSession')
     text=text.replace('並跨裝置同步','（本次頁面）').replace('雲端個案','本次頁面個案')
+    if p.suffix == '.html':
+        text=re.sub(r'<script\\b[^>]*data-cloud-seed[^>]*>.*?</script>', '', text, flags=re.S)
     p.write_text(text)
 html=root/'index.html'
 text=html.read_text()
