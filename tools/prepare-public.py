@@ -23,6 +23,8 @@ for p in list(root.rglob('*.js'))+list(root.rglob('*.html')):
     text=text.replace('並跨裝置同步','（本次頁面）').replace('雲端個案','本次頁面個案')
     if p.suffix == '.html':
         text=re.sub(r'<script\\b[^>]*data-cloud-seed[^>]*>.*?</script>', '', text, flags=re.S)
+    for before,after in [["登入後儲存至私人雲端。","資料僅暫存於本次頁面，重新整理後清空。"],["已儲存至雲端。","已暫存於本次頁面。"],["雲端儲存未確認","暫存未完成"],["雲端刪除未確認","刪除未完成"],["已重新讀取雲端個案。","已重新讀取本次頁面個案。"]]:
+        text=text.replace(before,after)
     p.write_text(text)
 html=root/'index.html'
 text=html.read_text()

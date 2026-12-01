@@ -163,8 +163,8 @@
     try {
       const latest=read(),record=mergedInline(id,latest);
       await commit(latest.map(row=>row.id===id?(progress?{...record,progress}:record):row));
-      inline.delete(id);announce('已儲存至雲端。');
-    } catch(error){announce('雲端儲存未確認，回覆草稿仍保留。'+error.message,true);}
+      inline.delete(id);announce('已暫存於本次頁面。');
+    } catch(error){announce('暫存未完成，回覆草稿仍保留。'+error.message,true);}
     finally{setBusy(false);}
   }
   const changeProgress=(id,progress)=>saveInline(id,progress);
@@ -187,7 +187,7 @@
     if(mounted)return;mounted=true;
     const panel=el('section');panel.id='ct-m-panel';panel.hidden=true;panel.setAttribute('role','tabpanel');panel.setAttribute('aria-labelledby','ct-tab-maternal');
     // Only static markup is assigned as HTML. Every user value uses textContent/value.
-    panel.innerHTML=`<header class="ct-head ct-m-head"><h2>母性保護回電</h2><div class="ct-tools"><input id="ct-m-search" type="search" aria-label="搜尋回電紀錄" placeholder="搜尋員工、事項或回覆" autocomplete="off"><span id="ct-m-count"></span></div><button type="button" id="ct-m-add" class="sg-btn sg-primary">＋ 新增回電</button><p>登入後儲存至私人雲端。勾選與回覆填寫後，請按「儲存回覆」。</p></header><label class="ct-m-filter">顯示 <select id="ct-m-filter"><option value="active">待處理</option><option value="completed">已完成</option></select></label><p id="ct-m-message" class="ct-status" role="status" aria-live="polite"></p><p id="ct-m-empty" class="ct-empty"></p><div id="ct-m-table-wrap" class="ct-table-wrap" hidden><table class="ct-table ct-m-table"><caption class="ct-sr">母性保護回電紀錄</caption><thead><tr><th scope="col">員工／案件</th><th scope="col">日期／進度</th><th scope="col">詢問／確認</th><th scope="col">操作／備註</th></tr></thead><tbody id="ct-m-rows"></tbody></table></div>`;
+    panel.innerHTML=`<header class="ct-head ct-m-head"><h2>母性保護回電</h2><div class="ct-tools"><input id="ct-m-search" type="search" aria-label="搜尋回電紀錄" placeholder="搜尋員工、事項或回覆" autocomplete="off"><span id="ct-m-count"></span></div><button type="button" id="ct-m-add" class="sg-btn sg-primary">＋ 新增回電</button><p>資料僅暫存於本次頁面，重新整理後清空。勾選與回覆填寫後，請按「儲存回覆」。</p></header><label class="ct-m-filter">顯示 <select id="ct-m-filter"><option value="active">待處理</option><option value="completed">已完成</option></select></label><p id="ct-m-message" class="ct-status" role="status" aria-live="polite"></p><p id="ct-m-empty" class="ct-empty"></p><div id="ct-m-table-wrap" class="ct-table-wrap" hidden><table class="ct-table ct-m-table"><caption class="ct-sr">母性保護回電紀錄</caption><thead><tr><th scope="col">員工／案件</th><th scope="col">日期／進度</th><th scope="col">詢問／確認</th><th scope="col">操作／備註</th></tr></thead><tbody id="ct-m-rows"></tbody></table></div>`;
     by('ct-list').after(panel);
     const editor=el('dialog');editor.id='ct-m-editor';editor.className='ct-dialog';editor.setAttribute('aria-labelledby','ct-m-editor-title');
     editor.innerHTML=`<div class="ct-dialog-head"><h2 id="ct-m-editor-title">新增母性保護回電</h2><button type="button" id="ct-m-close" class="sg-btn">關閉</button></div><form id="ct-m-form" autocomplete="off"><div class="ct-fields"></div><p id="ct-m-form-error" class="ct-error" role="alert"></p><div class="ct-form-actions"><button type="button" id="ct-m-cancel" class="sg-btn">取消</button><button type="submit" class="sg-btn sg-primary">儲存</button></div></form>`;
@@ -223,16 +223,16 @@
         for(const key of dates)if(record[key].trim()&&!dateFor(record[key]))throw Error('請輸入有效的'+fields.find(([k])=>k===key)[1]+'。');
         for(const key of ['asks','confirms'])record[key]=itemsFromText(by('ct-m-'+key).value,base?.[key]);
         const latest=read(),next=editing?mergeDraft(base,record,latest.find(row=>row.id===editing)):record;
-        await commit(editing?latest.map(row=>row.id===editing?next:row):[...latest,next]);announce('已儲存至雲端。');
+        await commit(editing?latest.map(row=>row.id===editing?next:row):[...latest,next]);announce('已暫存於本次頁面。');
         await window.ScholarPeek.close(editor);
-      }catch(error){by('ct-m-form-error').textContent='雲端儲存未確認，填寫內容仍保留。'+error.message;}
+      }catch(error){by('ct-m-form-error').textContent='暫存未完成，填寫內容仍保留。'+error.message;}
       finally{setBusy(false);}
     };
     by('ct-m-delete-cancel').onclick=()=>{if(!busy)window.ScholarPeek.close(confirm);};
     by('ct-m-delete-confirm').onclick=async()=>{
       if(busy||!readable||!deleting)return;setBusy(true);
       try{await commit(read().filter(row=>row.id!==deleting));inline.delete(deleting);deleting=null;announce('已刪除回電紀錄。');await window.ScholarPeek.close(confirm);}
-      catch(error){by('ct-m-delete-error').textContent='雲端刪除未確認，紀錄仍保留。'+error.message;}
+      catch(error){by('ct-m-delete-error').textContent='刪除未完成，紀錄仍保留。'+error.message;}
       finally{setBusy(false);}
     };
     window.addEventListener('storage',event=>{if(event.key===STORE||event.key===null)refresh();});

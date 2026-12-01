@@ -27,6 +27,15 @@ with sync_playwright() as p:
             if panel.count():
                 assert panel.is_visible(),tab
                 assert not panel.evaluate('(el)=>el.inert'),tab
+        page.evaluate("location.hash='cases'")
+        page.wait_for_selector('#ct-add')
+        page.locator('#ct-add').click()
+        page.locator('#ct-name').fill('公開版測試')
+        page.locator('#ct-followupPeriod').select_option('AM')
+        page.locator('#ct-save').click()
+        page.wait_for_function("JSON.parse(window.ScholarStorage.getItem('scholar-cases-v1') || '{}').records?.some(row=>row.name==='公開版測試')")
+        page.wait_for_function("!document.querySelector('#ct-editor').open")
+        assert '私人雲端' not in page.locator('#cases-panel').inner_text()
         page.evaluate("window.ScholarStorage.setItem('public-check','temporary')")
         page.reload()
         page.wait_for_selector('#public-session-notice')

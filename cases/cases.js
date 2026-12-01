@@ -251,7 +251,7 @@
     const latest = read(), next = moveRecord(latest, id, target, after);
     if (next === latest || next.every((row,i)=>row.id===latest[i].id)) { render(); return; }
     sorting = true;
-    try { await commit(next); announce('順序已儲存至雲端。'); }
+    try { await commit(next); announce('順序已暫存於本次頁面。'); }
     catch (_) { records = read(); render(); announce('排序未儲存成功，請重試。', true); }
     finally { sorting = false; render(); }
   }
@@ -486,10 +486,10 @@
           }
         }
         await commit(upsert(latest, record)); editing = record.id;
-        announce('已儲存至雲端。');
+        announce('已暫存於本次頁面。');
         await window.ScholarPeek.close(by('ct-editor'));
       } catch (error) {
-        by('ct-form-error').textContent = '雲端儲存未確認，填寫內容仍保留。'+error.message;
+        by('ct-form-error').textContent = '暫存未完成，填寫內容仍保留。'+error.message;
       } finally { saving = false; by('ct-save').disabled = false; }
     });
     by('ct-delete-cancel').addEventListener('click', () => window.ScholarPeek.close(by('ct-delete')));
